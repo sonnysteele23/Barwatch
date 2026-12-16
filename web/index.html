@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BarWatch — every pour, on count</title>
+<meta name="description" content="BarWatch turns the smartwatch your bartenders already wear into a pour coach, recipe guide and inventory tracker. No scales. No smart spouts.">
+<link rel="stylesheet" href="../assets/brand.css">
+<style>
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 0; }
+  nav .links { display: flex; gap: 1.6rem; align-items: center; font-size: .95rem; }
+  nav .links a:not(.btn) { color: var(--foam); text-decoration: none; }
+  @media (max-width: 720px) { nav .links a:not(.btn) { display: none; } }
+  section { padding: clamp(3.5rem, 8vw, 7rem) 0; }
+  .hero { display: grid; grid-template-columns: 1.25fr .75fr; gap: 3rem; align-items: center; padding-top: clamp(2rem, 5vw, 4rem); }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+  .hero p { font-size: 1.2rem; color: var(--foam); }
+  .hero em { font-style: normal; color: var(--amber); }
+  .cta { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.6rem; }
+  /* hero watch: a pour counting up to target, then the cut */
+  .face { width: 250px; height: 300px; margin: 0 auto; border-radius: 60px; background: #000; border: 9px solid #34302b; box-shadow: 0 40px 80px #000a;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .dial { width: 156px; height: 156px; border-radius: 50%; display: grid; place-items: center; position: relative;
+    background: conic-gradient(var(--amber) var(--deg, 0deg), #26221d 0); animation: fill 4.5s linear infinite; }
+  @property --deg { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  @keyframes fill { 0% { --deg: 0deg; } 70%, 100% { --deg: 360deg; } }
+  .dial::before { content: ''; position: absolute; inset: 11px; border-radius: 50%; background: #000; }
+  .dial span { position: relative; font: 700 30px var(--mono); }
+  .face small { font: 500 12px var(--mono); color: var(--foam); }
+  .stop { font: 700 13px var(--mono); color: var(--lime); animation: stop 4.5s steps(1) infinite; }
+  @keyframes stop { 0% { opacity: 0; } 70%, 100% { opacity: 1; } }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  @media (max-width: 860px) { .grid3, .grid2 { grid-template-columns: 1fr; } }
+  .num { font: 700 2.6rem var(--mono); color: var(--amber); display: block; line-height: 1.1; }
+  .steps { counter-reset: s; display: grid; gap: 0; border-top: 1px solid var(--rail); }
+  .steps li { counter-increment: s; list-style: none; display: grid; grid-template-columns: 4rem 1fr; padding: 1.3rem 0; border-bottom: 1px solid var(--rail); }
+  .steps li::before { content: counter(s, decimal-leading-zero); font: 700 1rem var(--mono); color: var(--amber); }
+  .steps b { font: 600 1.2rem var(--display); display: block; }
+  .price b { font: 800 2.6rem var(--display); } .price ul { padding-left: 1.1rem; color: var(--foam); font-size: .95rem; }
+  .price.feat { border-color: var(--amber); }
+  .yes { color: var(--lime); } .no { color: var(--foam); }
+  footer { border-top: 1px solid var(--rail); padding: 2rem 0 3rem; color: var(--foam); font-size: .85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#"><i></i>BarWatch</a>
+    <div class="links">
+      <a href="#how">How it works</a><a href="#managers">For managers</a><a href="#pricing">Pricing</a>
+      <a href="../prototype/index.html">Try the demo</a>
+      <a class="btn" href="#pilot">Start a free pilot</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Pour coach · recipe guide · bar analytics</span>
+      <h1>Every pour, <em>on&nbsp;count.</em></h1>
+      <p>BarWatch runs on the smartwatch your bartenders already wear. It walks them through the recipe, counts the pour from the turn of the wrist, and taps them when it's time to cut. No scales. No smart spouts. Nothing bolted to the bar.</p>
+      <div class="cta"><a class="btn" href="#pilot">Start a 30-day pilot</a><a class="btn ghost" href="../prototype/index.html">Try the interactive demo</a></div>
+    </div>
+    <div class="face" aria-hidden="true">
+      <small>Blanco Tequila</small>
+      <div class="dial"><span>2 oz</span></div>
+      <span class="stop">STOP · cut</span>
+    </div>
+  </header>
+
+  <section>
+    <span class="eyebrow">The leak</span>
+    <h2>The quarter-ounce nobody rings in.</h2>
+    <div class="grid3" style="margin-top:2rem">
+      <div class="card"><span class="num">~20%</span><p class="muted">of bar inventory commonly goes missing to over-pouring, comps, spills and theft, according to beverage-audit firms.</p></div>
+      <div class="card"><span class="num">¼ oz</span><p class="muted">heavy on a 1½ oz pour is a 17% over-pour. Across a few hundred drinks a night it's a bottle or more.</p></div>
+      <div class="card"><span class="num">129,600</span><p class="muted">bartender openings a year in the US. Every new hire is learning your menu on your liquor.</p></div>
+    </div>
+    <p class="muted" style="margin-top:1rem;font-size:.82rem">Sources: Sculpture Hospitality; U.S. Bureau of Labor Statistics. See the repo's market research doc.</p>
+  </section>
+
+  <section id="how">
+    <span class="eyebrow">How it works</span>
+    <h2>From "one mojito" to garnish, hands free.</h2>
+    <ol class="steps" style="padding:0;margin-top:2rem">
+      <li><div><b>Say the drink.</b><span class="muted">Press once, say "mojito." The watch repeats it back; one tap confirms.</span></div></li>
+      <li><div><b>Follow the build.</b><span class="muted">One step per screen, big enough to read mid-reach: the bottle, the amount, the muddle, the shake.</span></div></li>
+      <li><div><b>Pour to the buzz.</b><span class="muted">The motion sensor catches the tilt and starts the count. A double tap on the wrist means cut.</span></div></li>
+      <li><div><b>Tap for next, hold to restart.</b><span class="muted">Every finished drink logs time, pour accuracy and restarts. Repetition turns into muscle memory.</span></div></li>
+    </ol>
+  </section>
+
+  <section id="managers">
+    <span class="eyebrow">For managers</span>
+    <h2>See the bar the way the register can't.</h2>
+    <div class="grid2" style="margin-top:2rem">
+      <div class="card"><h3>Pour accuracy by bartender</h3><p class="muted">Who's on count, who's heavy, who's improving. Coach with numbers, not hunches.</p></div>
+      <div class="card"><h3>Speed and restarts</h3><p class="muted">Make time per drink and how often a build gets dumped and started over.</p></div>
+      <div class="card"><h3>Your menu, your specs</h3><p class="muted">Add the house special, change a pour size, pull a drink. It's on every wrist next shift.</p></div>
+      <div class="card"><h3>Running inventory estimate</h3><p class="muted">Bottles deplete as drinks are made. Low-stock alerts before the Friday order, trued up at your regular count.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Why not scales or spouts</span>
+    <h2>Software on a wrist you already have.</h2>
+    <div class="card" style="margin-top:2rem;overflow:auto">
+      <table>
+        <thead><tr><th></th><th>BarWatch</th><th>Scale-based inventory apps</th><th>Smart spouts</th></tr></thead>
+        <tbody>
+          <tr><td>Hardware on the bar</td><td class="yes">None required</td><td class="no">Bluetooth scale</td><td class="no">A spout per bottle</td></tr>
+          <tr><td>Helps during the pour</td><td class="yes">Yes, live count and buzz</td><td class="no">No, counts after the fact</td><td class="no">Measures, doesn't coach</td></tr>
+          <tr><td>Teaches recipes</td><td class="yes">Step by step</td><td class="no">No</td><td class="no">No</td></tr>
+          <tr><td>Per-bartender performance</td><td class="yes">Every drink</td><td class="no">Venue-level variance</td><td class="yes">Per pour</td></tr>
+          <tr><td>Audit-grade inventory</td><td class="no">Estimate; pair with counts</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <span class="eyebrow">Pricing</span>
+    <h2>Less than one bottle a month.</h2>
+    <div class="grid3" style="margin-top:2rem">
+      <div class="card price"><h3>Solo</h3><b>Free</b><p class="muted">For bartenders learning the craft.</p><ul><li>12 core cocktails</li><li>Pour drills with water</li><li>Solo Pro $6.99/mo: full library, progress, shareable skill card</li></ul></div>
+      <div class="card price feat"><h3>Venue</h3><b>$149</b> <span class="muted">/ location / mo</span><p class="muted">For a bar and its team.</p><ul><li>8 bartender seats, $9 per extra seat</li><li>Manager console and leaderboard</li><li>Custom menu and house specs</li><li>Inventory estimate and reorder alerts</li><li>30 days free, no card</li></ul></div>
+      <div class="card price"><h3>Group</h3><b>Custom</b><p class="muted">Five locations and up.</p><ul><li>Roll-up reporting across venues</li><li>POS and distributor integrations</li><li>Onboarding for new openings</li></ul></div>
+    </div>
+  </section>
+
+  <section id="pilot">
+    <div class="card" style="padding:clamp(1.5rem,5vw,3.5rem);border-color:var(--amber)">
+      <span class="eyebrow">Founding bars · Boston and New York</span>
+      <h2>Run it for 30 days on your well.</h2>
+      <p class="muted">We count your bar before and after. If your pour cost doesn't move, you owe nothing and keep the data.</p>
+      <a class="btn" href="mailto:pilot@barwatch.app?subject=BarWatch%20pilot">Request a pilot</a>
+    </div>
+  </section>
+
+  <footer>© BarWatch. Concept site. Product in validation; figures are targets until pilot data is in.</footer>
+</div>
+</body>
+</html>

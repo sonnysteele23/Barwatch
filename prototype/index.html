@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BarWatch — interactive prototype</title>
+<link rel="stylesheet" href="../assets/brand.css">
+<style>
+  header { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; }
+  .stage > * { min-width: 0; } .stage .card { overflow-x: auto; }
+  .stage { display: grid; grid-template-columns: 380px 1fr; gap: 2rem; align-items: start; padding-bottom: 4rem; }
+  @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
+  /* watch */
+  .watch-col { position: sticky; top: 1rem; text-align: center; }
+  .band { width: 150px; height: 60px; margin: 0 auto; background: #0b0a09; border: 1px solid var(--rail); }
+  .band.top { border-radius: 22px 22px 0 0; border-bottom: 0; } .band.bot { border-radius: 0 0 22px 22px; border-top: 0; }
+  .watch { width: 264px; height: 316px; margin: 0 auto; border-radius: 62px; background: #000; border: 9px solid #34302b;
+    box-shadow: 0 0 0 2px #0b0a09, 0 30px 60px #0009; position: relative; overflow: hidden; display: flex; flex-direction: column;
+    padding: 20px 16px 16px; user-select: none; }
+  .watch.buzz { animation: buzz .09s linear 6; }
+  @keyframes buzz { 25% { transform: translateX(-3px) rotate(-.6deg);} 75% { transform: translateX(3px) rotate(.6deg);} }
+  .w-top { display: flex; justify-content: space-between; font: 700 11px var(--mono); color: var(--foam); }
+  .w-body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; text-align: center; }
+  .w-title { font: 800 22px/1.05 var(--display); }
+  .w-sub { font-size: 13px; color: var(--foam); line-height: 1.3; }
+  .w-icon { font-size: 44px; line-height: 1; }
+  .w-btn { border: 0; border-radius: 999px; padding: 10px 16px; font: 600 14px var(--body); cursor: pointer; background: var(--amber); color: #1a1206; width: 100%; }
+  .w-btn.dark { background: #26221d; color: var(--cream); }
+  .w-row { display: flex; gap: 6px; width: 100%; }
+  .mic { width: 92px; height: 92px; border-radius: 50%; border: 0; background: var(--amber); font-size: 38px; cursor: pointer; }
+  .ring { width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center;
+    background: conic-gradient(var(--c, var(--amber)) calc(var(--p, 0) * 1%), #26221d 0); position: relative; }
+  .ring::before { content: ''; position: absolute; inset: 11px; border-radius: 50%; background: #000; }
+  .ring b { position: relative; font: 700 34px var(--mono); } .ring small { position: relative; display: block; font: 500 11px var(--mono); color: var(--foam); }
+  .w-list { width: 100%; overflow: auto; max-height: 230px; text-align: left; }
+  .w-list button { display: block; width: 100%; text-align: left; background: #1b1814; color: var(--cream); border: 0; border-radius: 12px; padding: 9px 12px; margin-bottom: 5px; font: 500 14px var(--body); cursor: pointer; }
+  .w-list .done { color: var(--foam); text-decoration: line-through; } .w-list .cur { box-shadow: inset 0 0 0 1.5px var(--amber); }
+  .corner { position: absolute; right: 14px; bottom: 12px; background: #26221d; color: var(--cream); border: 0; border-radius: 10px; font-size: 14px; padding: 4px 8px; cursor: pointer; }
+  .pourbtn { margin-top: 1rem; width: 264px; padding: 1rem; border-radius: 16px; border: 1.5px dashed var(--amber); background: transparent; color: var(--amber); font: 600 1rem var(--body); cursor: pointer; touch-action: none; }
+  .pourbtn:disabled { opacity: .3; cursor: default; } .pourbtn.on { background: var(--amber); color: #1a1206; }
+  .hint { font-size: .82rem; color: var(--foam); margin-top: .7rem; }
+  /* manager */
+  .tabs { display: flex; gap: .4rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .tabs button { background: transparent; color: var(--foam); border: 1px solid var(--rail); border-radius: 999px; padding: .45rem 1rem; font: 600 .9rem var(--body); cursor: pointer; }
+  .tabs button[aria-selected=true] { background: var(--cream); color: #1a1206; border-color: var(--cream); }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-bottom: 1rem; }
+  @media (max-width: 700px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  .kpi b { font: 700 1.7rem var(--mono); display: block; } .kpi span { font-size: .8rem; color: var(--foam); }
+  .pill { font: 700 .72rem var(--mono); padding: .15rem .5rem; border-radius: 999px; }
+  .ok { background: #b7e36b22; color: var(--lime); } .over { background: #e2533b22; color: var(--bitters); } .short { background: #f2a33a22; color: var(--amber); }
+  .bar { height: 8px; border-radius: 4px; background: #26221d; overflow: hidden; min-width: 120px; } .bar i { display: block; height: 100%; background: var(--lime); }
+  .bar.low i { background: var(--bitters); }
+  select { background: var(--walnut); color: var(--cream); border: 1px solid var(--rail); border-radius: 10px; padding: .45rem .7rem; font: 500 .9rem var(--body); }
+  .alert { border-color: var(--bitters); color: var(--bitters); margin-bottom: 1rem; padding: .8rem 1rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="../web/index.html"><i></i>BarWatch</a>
+    <span class="muted" style="font-size:.85rem">Interactive prototype · simulated sensors</span>
+  </header>
+
+  <div class="stage">
+    <div class="watch-col">
+      <div class="band top"></div>
+      <div class="watch" id="watch">
+        <div class="w-top"><span id="wWho">Mia</span><span id="wClock"></span></div>
+        <div class="w-body" id="wBody"></div>
+      </div>
+      <div class="band bot"></div>
+      <button class="pourbtn" id="pourBtn" disabled>Hold to tilt &amp; pour <span class="mono">(or hold Space)</span></button>
+      <p class="hint">On a real watch the wrist tilt starts the count. Here, holding the button is the tilt.<br>
+        Tap the screen = next step · press and hold the screen = restart drink.</p>
+      <label class="hint">Bartender on shift
+        <select id="who"><option>Mia</option><option>Dev</option><option>Jordan</option></select></label>
+    </div>
+
+    <div>
+      <span class="eyebrow">Manager console</span>
+      <h2 style="margin-bottom:1rem">The Anchor · tonight</h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="live">Live</button>
+        <button role="tab" aria-selected="false" data-tab="team">Team</button>
+        <button role="tab" aria-selected="false" data-tab="inv">Inventory</button>
+      </div>
+      <div id="alerts"></div>
+      <section id="tab-live">
+        <div class="kpis" id="kpis"></div>
+        <div class="card"><h3>Drink log</h3><table><thead><tr><th>Time</th><th>Bartender</th><th>Drink</th><th>Make time</th><th>Pours</th></tr></thead><tbody id="log"></tbody></table>
+          <p class="muted" id="logEmpty" style="margin:1rem 0 0">Nothing yet. Make a drink on the watch.</p></div>
+      </section>
+      <section id="tab-team" hidden>
+        <div class="card"><h3>Leaderboard</h3><table><thead><tr><th>Bartender</th><th>Drinks</th><th>Pour accuracy</th><th>Avg make time</th><th>Restarts</th><th>Over-pour cost</th></tr></thead><tbody id="team"></tbody></table>
+          <p class="muted" style="margin:1rem 0 0;font-size:.85rem">Dev and Jordan start with sample history. Mia starts clean.</p></div>
+      </section>
+      <section id="tab-inv" hidden>
+        <div class="card"><h3>Estimated on hand <span class="muted" style="font-weight:400;font-size:.85rem">· depleted by timed pours, reconciled at weekly count</span></h3>
+          <table><thead><tr><th>Bottle</th><th>Level</th><th>Remaining</th><th></th></tr></thead><tbody id="inv"></tbody></table></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="recipes.js"></script>
+<script>
+const OZ_ML = 29.57, RATE = 0.5;            // oz per second through a standard speed pourer (per-venue calibration in the real app)
+const TOL = 0.10;                            // ±10% counts as on-target
+const $ = s => document.querySelector(s), body = $('#wBody'), watch = $('#watch'), pourBtn = $('#pourBtn');
+const inv = JSON.parse(JSON.stringify(INVENTORY)); for (const k in inv) inv[k].left = inv[k].ml;
+inv.vodka.left = 210; inv.campari.left = 140;   // seeded low so the alert flow is visible
+const staff = { Mia: mk(), Dev: mk(41, 0.93, 74, 2, 6.1), Jordan: mk(37, 0.81, 96, 7, 19.4) };
+function mk(drinks = 0, acc = 0, secs = 0, restarts = 0, cost = 0) { return { drinks, accSum: acc * drinks, secsSum: secs * drinks, restarts, cost, pours: drinks }; }
+const log = [];
+let st = { view: 'idle' }, who = 'Mia';
+
+function buzz(pattern) { watch.classList.remove('buzz'); void watch.offsetWidth; watch.classList.add('buzz'); if (navigator.vibrate) navigator.vibrate(pattern || 200); }
+function h(html) { body.innerHTML = html; pourBtn.disabled = !(st.view === 'step' && cur().type === 'pour'); }
+const cur = () => st.recipe.steps[st.i];
+
+function idle() { st = { view: 'idle' };
+  h(`<button class="mic" id="mic" aria-label="Say a drink name">🎙️</button><div class="w-sub">Press, say the drink</div>`);
+  $('#mic').onclick = listen; }
+function listen() { st = { view: 'listen' };
+  h(`<div class="w-sub">Listening… (pick what the guest ordered)</div><div class="w-list">${RECIPES.map(r => `<button data-id="${r.id}">${r.name}${r.house ? ' · house' : ''}</button>`).join('')}</div>`);
+  body.querySelectorAll('[data-id]').forEach(b => b.onclick = e => { e.stopPropagation(); confirmDrink(RECIPES.find(r => r.id === b.dataset.id)); }); }
+function confirmDrink(r) { st = { view: 'confirm', recipe: r };
+  h(`<div class="w-sub">Did you say</div><div class="w-title">${r.name}?</div><div class="w-sub">${r.glass}</div>
+     <div class="w-row"><button class="w-btn dark" id="no">No</button><button class="w-btn" id="yes">Confirm</button></div>`);
+  $('#no').onclick = e => { e.stopPropagation(); listen(); };
+  $('#yes').onclick = e => { e.stopPropagation(); start(r); }; }
+function start(r, isRestart) { st = { view: 'step', recipe: r, i: 0, t0: st.t0 && isRestart ? st.t0 : Date.now(), pours: [], restarts: isRestart ? (st.restarts || 0) + 1 : 0 }; buzz(60); step(); }
+function step() { st.view = 'step'; const s = cur(), n = `${st.i + 1}/${st.recipe.steps.length}`;
+  if (s.type === 'pour') { st.oz = st.oz || 0; drawPour(); }
+  else h(`<div class="w-sub mono">${n}</div><div class="w-icon">${s.icon}</div><div class="w-title" style="font-size:18px">${s.text}</div>
+          ${s.secs ? `<div class="w-sub mono" id="timer">${s.secs}s · tap to start</div>` : `<div class="w-sub">tap for next</div>`}
+          <button class="corner" id="listBtn" aria-label="Recipe list">☰</button>`);
+  const lb = $('#listBtn'); if (lb) lb.onclick = e => { e.stopPropagation(); list(); }; }
+function drawPour() { const s = cur(), oz = st.oz || 0, pct = Math.min(100, oz / s.oz * 100), over = oz > s.oz * (1 + TOL);
+  const count = Math.floor(oz / 0.25 + 0.03);
+  h(`<div class="w-sub">${st.pouring ? 'Pouring' : oz ? (oz < s.oz * (1 - TOL) ? 'Short — keep pouring' : 'Tap for next') : 'Grab'} · <b style="color:var(--cream)">${inv[s.bottle].name}</b></div>
+     <div class="ring" style="--p:${pct};--c:${over ? 'var(--bitters)' : pct >= 100 ? 'var(--lime)' : 'var(--amber)'}"><div><b>${count}</b><small>${oz.toFixed(2)} / ${s.oz} oz</small></div></div>
+     <div class="w-sub mono">${over ? 'STOP · over-pour' : pct >= 100 ? 'STOP' : 'count of ' + (s.oz / 0.25)}</div>
+     <button class="corner" id="listBtn" aria-label="Recipe list">☰</button>`);
+  $('#listBtn').onclick = e => { e.stopPropagation(); list(); }; }
+function list() { st.view = 'list';
+  h(`<div class="w-list">${st.recipe.steps.map((s, i) => `<button class="${i < st.i ? 'done' : i === st.i ? 'cur' : ''}" data-i="${i}">${s.type === 'pour' ? `${s.oz} oz ${inv[s.bottle].name}` : s.text}</button>`).join('')}</div>`);
+  body.querySelectorAll('[data-i]').forEach(b => b.onclick = e => { e.stopPropagation(); st.i = +b.dataset.i; st.oz = 0; step(); }); }
+
+function next() { const s = cur();
+  if (s.type === 'pour') { if (!st.oz) return; commitPour(); }
+  if (s.type === 'action' && s.secs && !st.timed) { return runTimer(s.secs); }
+  st.timed = false; st.oz = 0; st.i++;
+  if (st.i >= st.recipe.steps.length) return finish();
+  buzz(40); step(); }
+function runTimer(secs) { let left = secs; st.timed = true; const el = $('#timer');
+  const iv = setInterval(() => { left--; if (!el.isConnected) return clearInterval(iv); el.textContent = left + 's';
+    if (left <= 0) { clearInterval(iv); buzz([120, 60, 120]); el.textContent = 'done · tap for next'; } }, 1000 / 4); /* 4× speed for the demo */ }
+function commitPour() { const s = cur(), oz = st.oz, v = (oz - s.oz) / s.oz;
+  st.pours.push({ bottle: s.bottle, target: s.oz, oz, v });
+  inv[s.bottle].left = Math.max(0, inv[s.bottle].left - oz * OZ_ML); renderInv(); }
+function finish() { const secs = Math.round((Date.now() - st.t0) / 1000), p = staff[who];
+  const acc = st.pours.length ? st.pours.reduce((a, x) => a + Math.max(0, 1 - Math.abs(x.v)), 0) / st.pours.length : 1;
+  const cost = st.pours.reduce((a, x) => a + Math.max(0, x.oz - x.target) * OZ_ML * inv[x.bottle].cost / inv[x.bottle].ml, 0);
+  p.drinks++; p.accSum += acc; p.secsSum += secs; p.restarts += st.restarts; p.cost += cost;
+  log.unshift({ t: new Date(), who, name: st.recipe.name, secs, pours: st.pours, restarts: st.restarts });
+  render(); buzz([80, 40, 80]);
+  st = { view: 'done' };
+  h(`<div class="w-icon">✅</div><div class="w-title">${log[0].name}</div><div class="w-sub mono">${secs}s · ${Math.round(acc * 100)}% pour accuracy</div><button class="w-btn" id="again">Next order</button>`);
+  $('#again').onclick = e => { e.stopPropagation(); idle(); }; }
+
+// --- simulated tilt ---
+let raf, last;
+function pourStart(e) { if (pourBtn.disabled || st.pouring) return; e && e.preventDefault(); st.pouring = true; st.hit = st.oz >= cur().oz; pourBtn.classList.add('on'); last = performance.now(); raf = requestAnimationFrame(tick); }
+function tick(now) { st.oz = (st.oz || 0) + (now - last) / 1000 * RATE; last = now;
+  if (!st.hit && st.oz >= cur().oz) { st.hit = true; buzz([200, 80, 200]); }
+  drawPour(); raf = requestAnimationFrame(tick); }
+function pourEnd() { if (!st.pouring) return; st.pouring = false; cancelAnimationFrame(raf); pourBtn.classList.remove('on'); drawPour(); }
+pourBtn.addEventListener('pointerdown', pourStart); addEventListener('pointerup', pourEnd); pourBtn.addEventListener('pointerleave', pourEnd);
+addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat && !pourBtn.disabled) pourStart(e); });
+addEventListener('keyup', e => { if (e.code === 'Space') pourEnd(); });
+
+// tap = next, hold = restart
+let holdT, held;
+watch.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; held = false;
+  holdT = setTimeout(() => { held = true; if (st.recipe && (st.view === 'step' || st.view === 'list')) { buzz([60, 40, 60, 40, 60]); start(st.recipe, true); } }, 800); });
+watch.addEventListener('pointerup', e => { clearTimeout(holdT); if (e.target.closest('button') || held) return; if (st.view === 'step') next(); });
+
+// --- manager console ---
+const pill = x => x.v > TOL ? `<span class="pill over">+${Math.round(x.v * 100)}%</span>` : x.v < -TOL ? `<span class="pill short">${Math.round(x.v * 100)}%</span>` : `<span class="pill ok">on</span>`;
+function render() {
+  const all = Object.values(staff), d = all.reduce((a, p) => a + p.drinks, 0), acc = d ? all.reduce((a, p) => a + p.accSum, 0) / d : 0,
+        secs = d ? all.reduce((a, p) => a + p.secsSum, 0) / d : 0, cost = all.reduce((a, p) => a + p.cost, 0);
+  $('#kpis').innerHTML = [[d, 'drinks made'], [Math.round(acc * 100) + '%', 'pour accuracy'], [Math.round(secs) + 's', 'avg make time'], ['$' + cost.toFixed(2), 'over-pour cost (at cost)']]
+    .map(([b, s]) => `<div class="card kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('#logEmpty').hidden = log.length > 0;
+  $('#log').innerHTML = log.map(l => `<tr><td class="mono">${l.t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td><td>${l.who}</td><td>${l.name}${l.restarts ? ` <span class="pill short">${l.restarts} restart</span>` : ''}</td><td class="mono">${l.secs}s</td><td>${l.pours.map(pill).join(' ')}</td></tr>`).join('');
+  $('#team').innerHTML = Object.entries(staff).sort((a, b) => (b[1].accSum / (b[1].drinks || 1)) - (a[1].accSum / (a[1].drinks || 1)))
+    .map(([n, p]) => `<tr><td>${n}</td><td class="mono">${p.drinks}</td><td class="mono">${p.drinks ? Math.round(p.accSum / p.drinks * 100) + '%' : '—'}</td><td class="mono">${p.drinks ? Math.round(p.secsSum / p.drinks) + 's' : '—'}</td><td class="mono">${p.restarts}</td><td class="mono">$${p.cost.toFixed(2)}</td></tr>`).join('');
+  renderInv(); }
+function renderInv() { const low = [];
+  $('#inv').innerHTML = Object.values(inv).map(b => { const pct = b.left / b.ml * 100, isLow = pct < 25; if (isLow) low.push(b.name);
+    return `<tr><td>${b.name}</td><td><div class="bar ${isLow ? 'low' : ''}"><i style="width:${pct}%"></i></div></td><td class="mono">${Math.round(b.left)} ml</td><td>${isLow ? '<span class="pill over">reorder</span>' : ''}</td></tr>`; }).join('');
+  $('#alerts').innerHTML = low.length ? `<div class="card alert">Low stock: ${low.join(', ')}. Add to the next distributor order.</div>` : ''; }
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+  ['live', 'team', 'inv'].forEach(t => $('#tab-' + t).hidden = t !== b.dataset.tab); });
+$('#who').onchange = e => { who = e.target.value; $('#wWho').textContent = who; };
+setInterval(() => $('#wClock').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), 1000);
+render(); idle();
+</script>
+</body>
+</html>

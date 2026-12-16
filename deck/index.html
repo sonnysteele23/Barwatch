@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BarWatch — investor deck</title>
+<link rel="stylesheet" href="../assets/brand.css">
+<style>
+  html { scroll-snap-type: y mandatory; }
+  .slide { min-height: 100vh; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; padding: 6vh 7vw; position: relative; border-bottom: 1px solid var(--rail); }
+  .slide h2 { font-size: clamp(2rem, 4.6vw, 4rem); max-width: 18ch; }
+  .slide h1 { max-width: 12ch; }
+  .slide p, .slide li { font-size: clamp(1rem, 1.5vw, 1.3rem); }
+  .slide ul { padding-left: 1.2rem; max-width: 60ch; } .slide li { margin-bottom: .5rem; }
+  .pg { position: absolute; right: 7vw; bottom: 4vh; font: 500 .8rem var(--mono); color: var(--foam); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+  .big { font: 700 clamp(2.2rem, 4.5vw, 3.8rem) var(--mono); color: var(--amber); display: block; line-height: 1.1; }
+  .note { font-size: .85rem !important; color: var(--foam); margin-top: 1.5rem; }
+  em { font-style: normal; color: var(--amber); }
+  .neg { color: var(--bitters); }
+  @media print { .slide { page-break-after: always; min-height: 100vh; } html { scroll-snap-type: none; } }
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <a class="logo" href="../web/index.html" style="margin-bottom:6vh"><i></i>BarWatch</a>
+  <h1>Every pour, <em>on count.</em></h1>
+  <p class="muted">A pour coach, recipe guide and performance tracker on the smartwatch bartenders already wear.</p>
+  <p class="note">Seed deck · December 2026 · projections are model outputs, not results</p>
+  <span class="pg">1</span>
+</section>
+
+<section class="slide">
+  <span class="eyebrow">Problem</span>
+  <h2>Bars lose product one heavy pour at a time, and can't see who or when.</h2>
+  <div class="cols">
+    <div class="card"><span class="big">~20%</span><p class="muted">of inventory commonly lost to over-pours, comps, spills and theft (Sculpture Hospitality).</p></div>
+    <div class="card"><span class="big">129,600</span><p class="muted">US bartender openings per year (BLS). Constant retraining on every menu.</p></div>
+    <div class="card"><span class="big">Weekly</span><p class="muted">is the best resolution existing tools give. Variance shows up days later, per venue, not per person.</p></div>
+  </div>
+  <span class="pg">2</span>
+</section>
+
+<section class="slide">
+  <span class="eyebrow">Insight</span>
+  <h2>Every existing fix measures the bottle. Nobody coaches the hand.</h2>
+  <ul>
+    <li>Scales and counting apps tell a manager what went missing <em>after</em> it's gone.</li>
+    <li>Smart spouts measure in real time but need hardware on every bottle.</li>
+    <li>A free pour is a timed wrist rotation through a fixed-rate spout. A watch's motion sensor can time it, and its haptics can end it.</li>
+  </ul>
+  <span class="pg">3</span>
+</section>
+
+<section class="slide">
+  <span class="eyebrow">Product</span>
+  <h2>Say the drink. Follow the build. Pour to the buzz.</h2>
+  <div class="cols">
+    <div class="card"><h3>Watch app</h3><p class="muted">Voice order, step-per-screen recipes, tilt-timed pour count, haptic cut, tap next, hold to restart.</p></div>
+    <div class="card"><h3>Manager console</h3><p class="muted">Pour accuracy, make time and restarts per bartender. Custom menu. Inventory estimate with reorder alerts.</p></div>
+    <div class="card"><h3>Solo trainer</h3><p class="muted">Free drills for new bartenders. The top of the funnel into venues.</p></div>
+  </div>
+  <p style="margin-top:1.5rem"><a class="btn" href="../prototype/index.html">Open the interactive prototype</a></p>
+  <span class="pg">4</span>
+</section>
+
+<section class="slide">
+  <span class="eyebrow">Market</span>
+  <h2>A fragmented market that buys software by the month.</h2>
+  <div class="cols">
+    <div class="card"><span class="big">70,015</span><p class="muted">US bars and nightclubs, $39B revenue, no operator above 5% share (IBISWorld 2026).</p></div>
+    <div class="card"><span class="big">$125M</span><p class="muted">annual revenue if every one paid $149/mo. Restaurants and hotels with full bars extend it.</p></div>
+    <div class="card"><span class="big">756,700</span><p class="muted">bartender jobs in the US (BLS 2024): the Solo audience.</p></div>
+  </div>
+  <p class="note">Beachhead: Boston and New York City, where the founding team can sell in person. NYC had nearly 12,000 on-premises licenses as of 2019.</p>
+  <span class="pg">5</span>
+</section>
+
+<section class="slide">
+  <span class="eyebrow">Competition</span>
+  <h2>Inventory tools are crowded. Pour coaching is empty.</h2>
+  <table style="max-width:1000px;margin-top:1rem">
+    <thead><tr><th></th><th>Hardware</th><th>Live during pour</th><th>Trains staff</th><th>Published price</th></tr></thead>
+    <tbody>
+      <tr><td><b>BarWatch</b></td><td>None (BYO watch)</td><td>Yes</td><td>Yes</td><td>$149/mo</td></tr>
+      <tr><td>WISK</td><td>Bluetooth scale</td><td>No</td><td>No</td><td>$249/mo + $750 setup</td></tr>
+      <tr><td>BevSpot, Backbar, Partender, BinWise</td><td>Phone, optional scale</td><td>No</td><td>No</td><td>Free to quote-based</td></tr>
+      <tr><td>Smart spouts (e.g. BarVision)</td><td>Spout per bottle</td><td>Measures only</td><td>No</td><td>Quote-based</td></tr>
+      <tr><td>Audit services (Sculpture/Bevinco)</td><td>Auditor visits</td><td>No</td><td>Coaching after audit</td><td>Service fee</td></tr>
+    </tbody>
+  </table>
+  <p class="note">BarWatch complements counting tools rather than replacing them: they find the variance, BarWatch changes the behavior that causes it.</p>
+  <span class="pg">6</span>
+</section>
+
+<section class="slide">
+  <span class="eyebrow">Business model</span>
+  <h2>Subscription per venue, seats on top.</h2>
+  <div class="cols">
+    <div class="card"><h3>Venue · $149/mo</h3><p class="muted">8 seats included, $9 per extra seat. 30-day free pilot.</p></div>
+    <div class="card"><h3>Solo Pro · $6.99/mo</h3><p class="muted">Individual bartenders. Small revenue, large funnel.</p></div>
+    <div class="card"><h3>Bar Kit · $89</h3><p class="muted">Calibrated pourers and NFC bottle tags. Optional, improves accuracy.</p></div>
+    <div class="card"><h3>Later</h3><p class="muted">POS integration tier, distributor reorder referrals, brand-sponsored training.</p></div>
+  </div>
+  <span class="pg">7</span>
+</section>
+
+<section class="slide">
+  <span class="eyebrow">Unit economics · year-2 assumptions</span>
+  <h2>A venue pays back its acquisition cost in about eight months.</h2>
+  <div class="cols">
+    <div class="card"><span class="big">$166</span><p class="muted">revenue per venue per month</p></div>
+    <div class="card"><span class="big">81%</span><p class="muted">subscription gross margin</p></div>
+    <div class="card"><span class="big">4.1×</span><p class="muted">LTV:CAC ($4,478 : $1,100) at 3% monthly churn</p></div>
+    <div class="card"><span class="big">8.2 mo</span><p class="muted">CAC payback</p></div>
+  </div>
+  <p class="note">Churn is the number that decides this business. Small bars close and switch tools often; the pilot has to prove retention, not just interest.</p>
+  <span class="pg">8</span>
+</section>
+
+<section class="slide">
+  <span class="eyebrow">Go to market</span>
+  <h2>Sold bar to bar, by people who've worked one.</h2>
+  <ul>
+    <li><b>Months 1–6:</b> 10 design-partner bars in Boston, in person. Before/after counts on every one.</li>
+    <li><b>Months 6–18:</b> Boston and NYC density. Case studies, bartender referrals, bar-school partnerships.</li>
+    <li><b>Year 2+:</b> channel through POS marketplaces, distributors' reps and multi-unit groups.</li>
+    <li>Solo app seeds every bar a trained bartender walks into.</li>
+  </ul>
+  <span class="pg">9</span>
+</section>
+
+<section class="slide">
+  <span class="eyebrow">Financial projection · base case</span>
+  <h2>$6.2M ARR in year five on about $5.6M of capital.</h2>
+  <table style="max-width:1000px;margin-top:1rem">
+    <thead><tr><th>Year</th><th>Venues</th><th>ARR (exit)</th><th>Revenue</th><th>EBITDA</th></tr></thead>
+    <tbody class="mono">
+      <tr><td>1</td><td>44</td><td>$99K</td><td>$37K</td><td class="neg">−$332K</td></tr>
+      <tr><td>2</td><td>278</td><td>$597K</td><td>$344K</td><td class="neg">−$756K</td></tr>
+      <tr><td>3</td><td>845</td><td>$1.77M</td><td>$1.21M</td><td class="neg">−$1.31M</td></tr>
+      <tr><td>4</td><td>1,804</td><td>$3.68M</td><td>$2.80M</td><td class="neg">−$1.62M</td></tr>
+      <tr><td>5</td><td>3,121</td><td>$6.19M</td><td>$5.05M</td><td class="neg">−$1.57M</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Upside case ($229/venue, churn 0.8 pt lower): $9.8M ARR, EBITDA-positive from month 46, $2.3M peak capital need. Downside (churn 1.5 pt higher): $5.2M ARR. Model and assumptions: <span class="mono">model/financial_model.py</span>.</p>
+  <span class="pg">10</span>
+</section>
+
+<section class="slide">
+  <span class="eyebrow">What has to be true</span>
+  <h2>Three risks we will retire with seed money.</h2>
+  <div class="cols">
+    <div class="card"><h3>1 · Sensing accuracy</h3><p class="muted">Wrist-timed pours must land within ±10% of a jigger across bottles, pourers and bartenders. Bench test first, then live shifts.</p></div>
+    <div class="card"><h3>2 · Bartender adoption</h3><p class="muted">It must feel like a coach, not a camera. Wearing a watch behind the bar must also clear local health rules.</p></div>
+    <div class="card"><h3>3 · Measured savings</h3><p class="muted">Pour cost must drop in before/after counts at pilot bars. That number becomes the whole sales pitch.</p></div>
+  </div>
+  <span class="pg">11</span>
+</section>
+
+<section class="slide">
+  <span class="eyebrow">The ask</span>
+  <h2>$1.5M seed. 24 months. Three proofs.</h2>
+  <ul>
+    <li>Ship watchOS and Wear OS apps plus manager console.</li>
+    <li>250+ paying venues and roughly $600K ARR.</li>
+    <li>Published pilot results: pour accuracy, pour-cost change, 6-month retention.</li>
+  </ul>
+  <p class="note">Use of funds: product and engineering 55%, field sales and pilots 30%, operations 15%.</p>
+  <span class="pg">12</span>
+</section>
+
+<section class="slide">
+  <span class="eyebrow">For acquirers</span>
+  <h2>A per-pour data layer that plugs into what you already sell.</h2>
+  <div class="cols">
+    <div class="card"><h3>POS platforms</h3><p class="muted">Adds a labor-and-loss module to an installed base. Poured vs. rung, per bartender.</p></div>
+    <div class="card"><h3>Inventory software</h3><p class="muted">Explains the variance their counts find. Turns a weekly report into a daily one.</p></div>
+    <div class="card"><h3>Distributors and spirits brands</h3><p class="muted">Depletion signal by venue and a training channel onto every bartender's wrist.</p></div>
+  </div>
+  <p class="note">Illustrative value at 4–6× ARR: $7–11M at year 3, $25–37M at year 5 base, higher in the upside case. Multiples are assumptions, not comps.</p>
+  <span class="pg">13</span>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  addEventListener('keydown', e => {
+    const i = Math.round(scrollY / innerHeight);
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); slides[Math.min(slides.length - 1, i + 1)].scrollIntoView(); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); slides[Math.max(0, i - 1)].scrollIntoView(); }
+  });
+</script>
+</body>
+</html>
